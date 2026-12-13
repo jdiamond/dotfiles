@@ -46,6 +46,22 @@ Thanks to mini.clue, pausing after `\` shows available toggles: `\b` (background
 
 Custom mapping saves position before entering visual mode (any variant). Useful when you just want to peek at a selection.
 
+### `zq*` adds cursors at matching words
+
+Put the cursor on a word and type `zq*` to place cursors at each match. Use `cw` to change them, or `gvc` to reselect and change each match. Avoid moving the primary cursor before editing; its position remains an edit target.
+
+### Clear or restore multicursors
+
+`<C-l>` clears multicursors in the current buffer. `gQ` restores the previous set.
+
+### `q=` toggles multicursor follow mode
+
+`q=` toggles follow mode, which applies cursor-relative motions at each cursor. `1q=` forces it on; `2q=` forces it off. Clearing cursors doesn't reset this setting.
+
+### `Q` toggles a multicursor; macros use `q` and `@`
+
+In Neovim 0.13, `Q` toggles a multicursor. Record a macro with `q` plus a register (e.g. `qa`), press `q` again to stop, and play it with `@a` (`@@` repeats the last-played macro).
+
 ### `<CR>` triggers mini.jump2d
 
 Press Enter, then type letters to jump to any visible spot. Easymotion-style navigation.
