@@ -56,6 +56,9 @@ alias v='nvim'
 alias vc='nvim ~/.config'
 alias vz='nvim ~/.zshrc'
 
+# Rust toolchain.
+. "$HOME/.cargo/env"
+
 # Portal TUI — wrapper + completions
 (( ${+commands[portal]} )) && eval "$(portal --init zsh)"
 
@@ -67,9 +70,6 @@ function y() {
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
 	rm -f -- "$tmp"
 }
-
-# Rust toolchain.
-. "$HOME/.cargo/env"
 
 # Prompt.
 (( ${+commands[starship]} )) && source <(starship init zsh)
