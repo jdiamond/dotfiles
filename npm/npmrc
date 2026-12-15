@@ -1,11 +1,12 @@
-# Block postinstall/preinstall scripts
-ignore-scripts=true
+# Allow install scripts only for trusted packages (npm blocks all others by default)
+allow-scripts[]=@opencode/cli
 
-# Only install packages published at least 7 days ago
+# Only install packages published at least 3 days ago
 min-release-age=3
 
 # Except for these
 min-release-age-exclude[]=@earendil-works/*
+min-release-age-exclude[]=@opencode/*
 
 # Save exact versions in package.json (no ^ or ~ prefixes)
 save-exact=true
