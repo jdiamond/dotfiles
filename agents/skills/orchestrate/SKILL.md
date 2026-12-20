@@ -1,0 +1,27 @@
+---
+name: orchestrate
+description: Plan, implement, and review work using independent threads and delegated child agents. Use when the user explicitly asks to implement or review a task in another thread, spawn independent threads or delegated tasks, or coordinate planning, implementation, and review workers. Not for ordinary or small tasks.
+---
+
+# Orchestrate threads
+
+Use this workflow only when the user explicitly asks for multi-agent/thread work (for example, asking to implement or review a task in another thread). If the environment has no independent threads or delegated child tasks, say so and continue as a single agent. Use the tools the current environment provides; don't assume specific product or tool names.
+
+## Roles
+
+- **Planning / orchestrator (you):** Keep the user's context, clarify scope and decisions, write self-contained briefs, route questions and findings, and wait for the user's approval. Do not edit code unless the user asks. Reuse existing worker threads for follow-ups so their context is preserved.
+- **Implementation:** A persistent top-level thread with its own worktree and branch unless the user or repo says to use the current checkout. Only one writer touches a worktree. It owns the branch/PR, implements the change, runs the repo's checks, commits, and handles approved follow-ups and review comments. Report the commit, what changed, and check results. Do not push or open a PR unless the user asks.
+- **Review / research:** A separate read-only thread or delegated child task with fresh context. Give it a self-contained brief: base commit, scope, intent, files/diff, and checks already run. Prefer a persistent thread when the user may want to steer it or ask for a recheck; use a delegated task for bounded one-shot work. Reviewers must not edit code, commit, or start subagents.
+
+## Flow
+
+1. **Scope and launch.** Decide the roles and isolation. Launch implementation first; launch review when implementation is ready for review.
+2. **Questions.** If a worker hits a design question, it should stop and ask rather than guess. Relay the question to the user, wait for the answer, and send it back to the same worker.
+3. **Findings.** Reviewers report concrete findings with file/line references, a failure scenario, severity (blocking, should-fix, nit), and a suggested fix. Separate nits from blocking issues; don't churn on style unless it hides a bug. Send findings to the user for a decision.
+4. **Fix loop.** Route only user-approved findings to the existing implementation thread. Have it make the smallest fix, run checks, and commit. Then have the same reviewer recheck the new commit if a recheck is wanted. Reuse threads instead of spawning replacements.
+5. **PR and bot comments.** If a PR is open and Copilot, teammates, or another bot comments, have implementation classify each comment as valid, missing context, or preference with a proposed response. The user approves what to change or say before implementation edits code or replies.
+6. **Finish.** Merge only when the user asks, after checks pass. Push or open a PR only when asked. After merge and no pending PR feedback, settle/archive worker threads and remove temporary worktrees/branches when safe.
+
+## Proportionality
+
+Don't use this workflow for small or ordinary tasks unless the user asks. One reviewer is enough for a small change. Skip a re-review for trivial nits unless the user wants it. Multiple reviewers are useful when the change is large or risky: give them distinct focus prompts (for example security, performance, tests/conventions) and expect overlap; synthesize findings before bothering the user. Don't spawn extra agents just to parallelize.
