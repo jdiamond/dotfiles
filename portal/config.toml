@@ -1,0 +1,11 @@
+# The view Portal starts on. `v` opens any other, and so does `portal -v NAME`.
+default_view = "repos"
+theme = "default"
+
+# Where the repos view looks. Missing roots are skipped, so the same file works
+# at home and at work:
+#   Home: ~/code (one level down) and ~/dotfiles.
+#   Work: ~/GitHub/<owner>/<repo>, both work and personal repos.
+[views.repos.vars]
+roots = ["~/code", "~/dotfiles", "~/GitHub"]
+max_depth = 3
